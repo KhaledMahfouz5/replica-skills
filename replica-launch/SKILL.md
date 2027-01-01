@@ -1,13 +1,15 @@
 ---
 name: replica-launch
 description: >-
-  Writes the launch for an app clone: the landing page built on the
-  positioning angle, pricing set against the original's public pricing and
-  its users' complaints, and the App Store and Google Play listing linted
-  against the stores' limits and copycat rules. Use when the user says
-  "landing page", "pricing", "how much should I charge", "App Store
-  listing", "store screenshots", "launch plan", "Product Hunt", or after
-  /replica-brand.
+  Writes the launch for a clone on any platform: a landing page built on
+  the positioning angle (browser apps); a store listing for App Store /
+  Play Store (OS apps); a Steam / Epic / itch.io store page (games); or
+  all of the above for cross-platform clones. Pricing set against the
+  original's public pricing and its users' complaints. Listing copy linted
+  against store limits and copycat rules. Use when the user says "landing
+  page", "pricing", "how much should I charge", "App Store listing",
+  "store screenshots", "Steam page", "launch plan", "Product Hunt", or
+  after /replica-brand.
 license: MIT
 compatibility: opencode, pi
 metadata:
@@ -19,13 +21,18 @@ metadata:
 
 Reads `replica/fixes.md` (the angle and the evidence), `replica/brand.md`,
 and `replica/brand.json`. Writes `replica/launch/`: `landing.md`,
-`pricing.md`, `listing.json`, `launch-plan.md`.
+`pricing.md`, `listing.json`, `launch-plan.md`. The shape of the launch
+artefacts depends on `platform:`.
 
 ```bash
 python3 listing.py replica/launch/listing.json      # limits, claims, the original's name
 ```
 
 Start from `listing.example.json` in this folder.
+
+## Platform check
+
+Read `platform:` from `replica/recon.md`. Branch every step on it.
 
 ## The rules
 
@@ -37,6 +44,8 @@ Start from `listing.example.json` in this folder.
   and ads. Apple and Google reject it, and it invites a takedown.
 
 ## Step 1: landing page
+
+### browser
 
 `landing.md`, section by section, then build it in the project:
 
@@ -54,6 +63,21 @@ Start from `listing.example.json` in this folder.
 
 Copy in the brand voice. Run replica-design's contrast check on the page.
 
+### os
+
+A landing page is still useful (people search the web before they
+download). Make it brief: hero, two-minute video, three fix-themed
+features, download links to App Store and Play Store, a privacy-policy
+link. Then the App Store / Play Store listing (Step 3) is the real
+launch artefact.
+
+### game
+
+A landing page on the studio's site (or the Steam page itself acts as
+one) with the hook, the trailer, the screenshots, the system
+requirements, and the buy button. For Steam, the Steam page is the
+landing page; for itch.io, the project page is the landing page.
+
 ## Step 2: pricing
 
 `pricing.md`:
@@ -66,9 +90,25 @@ Copy in the brand voice. Run replica-design's contrast check on the page.
 - Three tiers at most. Name them by who they are for.
 - Fix the billing complaints in the product: one-click cancel, clear renewal
   emails, no surprise per-seat jumps.
-- The Stripe products and prices to create (the user creates them).
+
+Platform-specific:
+
+- **browser**: the Stripe products and prices to create (the user creates
+  them).
+- **os**: App Store and Play Store price tiers (the user picks); IAP
+  consumables vs. non-consumables vs. subscriptions; Family Sharing
+  considered for iOS. One-tap restore purchases.
+- **game**: Steam regional pricing tiers, free-to-play with IAP / DLC /
+  season pass, or one-time purchase with optional DLC. Refund policy
+  respected.
 
 ## Step 3: store listing
+
+The store listing is the right artefact for `os` and `game`; for `browser`
+it is still useful as a "you can install from the store" annex if you ship a
+mobile wrapper.
+
+### os
 
 Fill `listing.json`, then:
 
@@ -92,6 +132,29 @@ Connect and Play Console when you upload, they change), privacy labels and
 the data safety form, privacy policy and support URLs, age rating, and review
 notes with a demo account the reviewer can use.
 
+### game
+
+`store-page.md` for the chosen store(s):
+
+- **Steam** — store-page name, capsule (the 616x353 header), header
+  capsule (460x215), main capsule (616x353), small capsule (246x144),
+  screenshots (at least 5), trailer (mp4, 30s ideal, no copyrighted
+  audio), short description (limit 300 chars on Steam), about-the-game
+  (no limit but write for the fold), system requirements (Windows / macOS
+  / Linux as supported), age rating (via IARC if selling on Steam), tags
+  (the user picks from Steam's curated list). `listing.py` can lint the
+  short description and the name.
+- **Epic Games Store** — name, images (thumbnail + product image +
+  offer image), about-the-game, system requirements, age rating.
+- **itch.io** — title, short text, full text, cover image (630x315),
+  thumbnail (same), screenshots, downloadable file(s), tags.
+- **App Store / Play Store** — same as `os` above, plus a game-specific
+  age rating via the store's IARC questionnaire.
+
+Apple's and Google's copycat rules apply to mobile games too. Steam has no
+formal copycat rule but a derivative clone with no clear angle does not
+sell.
+
 ## Step 4: launch plan
 
 `launch-plan.md`: a waitlist or beta list before launch, analytics and error
@@ -99,7 +162,17 @@ tracking live, where the original's unhappy users talk (the Reddit threads
 and communities from the research), a Product Hunt or Hacker News post that
 leads with the fix, and the first 10 users to talk to by hand.
 
+Platform-specific additions:
+
+- **os**: a TestFlight / Play internal-testing build first, then beta via
+  TestFlight external testing or Play open / closed testing, then
+  production. Coordinate the listing update with the production
+  submission.
+- **game**: a Steam Playtest or a public demo first, then the production
+  release. Schedule the store-page update to go live at launch. For
+  multiplayer, a stress-test weekend before launch.
+
 ## Output
 
-`replica/launch/` complete, the landing page built, `listing.py` passing.
-Next: `/replica-deploy`.
+`replica/launch/` complete, the landing page built, `listing.py` passing,
+store-page draft written. Next: `/replica-deploy`.

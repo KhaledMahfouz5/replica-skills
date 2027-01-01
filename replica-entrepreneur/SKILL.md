@@ -1,14 +1,18 @@
 ---
 name: replica-entrepreneur
 description: >-
-  Researches the app being cloned and reads what its real users say in public
-  reviews (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker
-  News, its own feature-request board), then ranks what they hate, what is
-  missing and what is unsolved, turns it into a fix plan for the clone and a
-  positioning angle you can sell. Every quote is real, verbatim and linked.
-  Use when the user says "what do people hate about X", "read the reviews",
-  "how do I make mine better", "find the gap", "what features are missing",
-  "how do I position this", "  make it sellable", or after /replica-diff.
+  Researches the software being cloned and reads what its real users say in
+  public reviews (App Store, Google Play, G2, Capterra, Trustpilot, Steam,
+  Reddit, Hacker News, its own feature-request board), then ranks what they
+  hate, what is missing and what is unsolved, and turns it into a fix plan
+  for the clone and a positioning angle you can sell. The right review
+  sources depend on the platform: browser apps lean on G2 / Capterra /
+  Trustpilot / Reddit / Hacker News; native / OS apps lean on App Store /
+  Play Store; games lean on Steam reviews and gaming communities. Every
+  quote is real, verbatim and linked. Use when the user says "what do
+  people hate about X", "read the reviews", "how do I make mine better",
+  "find the gap", "what features are missing", "how do I position this",
+  "make it sellable", or after /replica-diff.
 license: MIT
 compatibility: opencode, pi
 metadata:
@@ -48,17 +52,37 @@ python3 reviews.py replica/reviews.csv --out replica/feedback.md
 
 ## Step 1: collect
 
-Aim for 100+ reviews across at least three sources, recent first:
+Aim for 100+ reviews across at least three sources, recent first. The
+right sources depend on `platform:`.
 
+### browser
 | source | where |
 | --- | --- |
-| App Store | the app page, Ratings and Reviews, See All; or the RSS feed above |
-| Google Play | the listing, See all reviews, sort by newest |
 | G2, Capterra, Trustpilot | the product's review pages, filter to 1 to 3 stars too |
 | Reddit | search "X alternative", "switched from X", "X sucks", "X vs" |
 | Hacker News | the Algolia API or site search, same queries |
 | the original's own board | its public roadmap or feature-request board (Canny and similar) and the vote counts |
+| Product Hunt comments | the product's page, recent comments |
 | its changelog | what it shipped, so you do not "fix" what is already fixed |
+
+### os
+| source | where |
+| --- | --- |
+| App Store | the app page, Ratings and Reviews, See All; or the RSS feed above |
+| Google Play | the listing, See all reviews, sort by newest |
+| Reddit | search "X alternative", "switched from X", "X sucks", "X vs" |
+| the original's own board | its public roadmap or feature-request board |
+| its changelog / release notes | what it shipped |
+
+### game
+| source | where |
+| --- | --- |
+| Steam reviews | the store page, Recent and All, filter to Mixed / Negative |
+| Metacritic | the user reviews page |
+| Reddit | r/gaming, the game's subreddit, genre subreddits |
+| Hacker News | if the game is in the dev / indie conversation |
+| Discord | the official server's general channel, searched by hand |
+| the original's own board | its public roadmap or wishlist (Steam Discussions, etc.) |
 
 Each row in `replica/reviews.csv`: `source,url,date,rating,text`, text copied
 exactly. Read the 3 and 4 star reviews too. "Love it, but..." is where the

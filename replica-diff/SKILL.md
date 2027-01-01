@@ -1,13 +1,16 @@
 ---
 name: replica-diff
 description: >-
-  Compares an app clone against the original: a feature parity score from the
-  feature matrix (weighted by must, should, could) with the missing list in
-  build order, plus a screenshot layout diff that ignores colour so a rebrand
-  does not count against you. Two standard-library Python tools. Use when the
-  user says "how close is my clone", "compare it to the original", "what's
-  missing", "parity check", "diff the screens", "is it ready", or after
-  /replica-test.
+  Compares a clone against the original on any platform: a feature parity
+  score from the feature matrix (weighted by must, should, could) with the
+  missing list in build order, plus a screenshot / scene layout diff that
+  ignores colour so a rebrand does not count against you. For browser apps
+  the screenshots are at fixed viewports; for native / OS apps they are
+  captured at the platform-mandated device sizes; for games they can be
+  screenshots of the same scene in the same state, or short captures. Use
+  when the user says "how close is my clone", "compare it to the original",
+  "what's missing", "parity check", "diff the screens", "is it ready",
+  or after /replica-test.
 license: MIT
 compatibility: opencode, pi
 metadata:
@@ -52,11 +55,20 @@ list in build order. Must-haves not done means not shippable, and it says so.
 
 ## Step 2: layout diff
 
-For each key screen, take two screenshots at the **same viewport** (1440x900
-desktop, 390x844 mobile) in the **same state** (same data shape, same tab
-open, logged in the same way). The original's come from public pages or the
-user's own account, saved in `replica/screens/`. The clone's go in
-`replica/clone-screens/`.
+For each key screen or scene, take two captures at the **same size** in
+the **same state** (same data shape, same tab open, same scene loaded,
+logged in the same way). The original's come from public pages, the
+user's own account / device, or store screenshots, saved in
+`replica/screens/`. The clone's go in `replica/clone-screens/`. The
+capture size depends on `platform:`.
+
+- **browser**: 1440x900 desktop, 390x844 mobile.
+- **os**: the platform-mandated device sizes (e.g. iPhone 15 Pro
+  393x852, iPhone SE 375x667, Pixel 8 412x915 for Android).
+- **game**: the engine's reference resolution (e.g. 1920x1080). For
+  scenes where a single screenshot is not enough, a short capture
+  (`.mp4`) at the same scene in the same state — `imgdiff.py` can take
+  the first frame of both, or use a sampled frame.
 
 ```bash
 python3 imgdiff.py replica/screens/S07.png replica/clone-screens/S07.png --out replica/diffs/S07.png
@@ -74,10 +86,12 @@ today against clone last week), not against the original.
 
 ## Step 3: behaviour diff
 
-Walk each flow in both apps and compare what the scores cannot see: clicks to
-finish the core flow, what happens on errors, what is remembered between
-visits, what emails arrive. Fewer clicks than the original is a win. Write
-each difference as: flow, original does, clone does, fix or keep.
+Walk each flow in both and compare what the scores cannot see: clicks /
+button-presses to finish the core flow, what happens on errors, what is
+remembered between sessions, what notifications / emails arrive. Fewer
+clicks than the original is a win (browser / OS); fewer seconds to finish
+the level is a win (game). Write each difference as: flow, original does,
+clone does, fix or keep.
 
 ## Step 4: the report
 

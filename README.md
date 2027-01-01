@@ -1,21 +1,64 @@
 # The Replica skill
 
-Eleven Claude skills that clone any app. Free, MIT, no signup, no API key,
-nothing to connect. Also works in opencode and in pi coding agent: same
-skills, exposed as slash commands.
+Eleven Claude skills that clone any software — a browser app, a native /
+OS app, or a game. Free, MIT, no signup, no API key, nothing to connect.
+Also works in opencode and in pi coding agent: same skills, exposed as
+slash commands.
 
-One reverse-engineers the app you want to clone. One rebuilds it. One tests it
-for bugs. And one is the Entrepreneur: it reads what the app's users hate and
-fixes it in yours, so you have an app you can sell.
+One reverse-engineers the software you want to clone. One rebuilds it. One
+tests it for bugs. And one is the Entrepreneur: it reads what the users
+hate and fixes it in yours, so you have something you can sell.
 
-In between, the others plan the stack and the database, rebuild the design
-system, wire up auth and payments, score your clone against the original, give
-it a name and a brand of its own, write the landing page and the store
-listing, and put it live on your domain.
+In between, the others plan the stack (or engine), rebuild the design
+system, wire up auth and payments (or IAP and game services), score your
+clone against the original, give it a name and a brand of its own, write
+the landing page and the store listing, and put it live on your domain
+or in the App Store / Play Store / Steam.
 
-**It rebuilds what an app does, never what it owns.** Features and flows,
+**It rebuilds what software does, never what it owns.** Features and flows,
 clean-room style. Not its code, its logo, its copy or its content. The
 fine print is at the bottom, and the skills enforce it.
+
+## Supported platforms
+
+The first skill, `/replica-recon`, **auto-detects** the platform from your
+input (the URL you pasted, any screenshots or files, the first recon
+sources) and writes it to `replica/recon.md` as `platform:`. It only asks
+you to confirm if the signals are ambiguous. Every downstream skill reads
+that field and adapts. The three values map to the three foundations a
+piece of software can be built on:
+
+| platform | what it covers | typical stack / engine |
+| --- | --- | --- |
+| `browser` | web apps, SaaS, PWAs, browser extensions | Next.js / SvelteKit / Django / Rails / etc. + Postgres / SQLite + Stripe + Vercel / Fly |
+| `os` | native apps (iOS, Android, macOS, Windows, Linux), CLI tools, system utilities, firmware | Swift + SwiftUI / Kotlin + Compose / Dart + Flutter / Rust + Tauri + StoreKit 2 / Play Billing / Sign in with Apple / Google |
+| `game` | games built on a game engine | Unity / Unreal / Godot + Steam / Epic / App Store / Play Store / itch.io |
+
+A web SaaS clone picks `browser`. An iPhone app picks `os`. A Unity RPG
+picks `game`. If you ship the same product on more than one (a web app
+with an iOS wrapper, or a game with a mobile port), recon picks one and
+the deploy skill walks through each store in turn.
+
+### How the detection works
+
+`/replica-recon` ranks signals from strongest to weakest:
+
+- The URL host — App Store, Play Store, Steam, Epic, GOG and itch are
+  decisive.
+- File types you pasted — `.ipa`/`.apk`/`.dmg`/`.exe`/`.appimage` point to
+  `os`; `.unitypackage`, `.pak` (Unreal), `.pck` (Godot), `.love` (LÖVE)
+  point to `game`.
+- What's visible in the screenshots — OS chrome (status bar, dock, title
+  bar) points to `os`; 3D scenes, health bars, controller prompts, engine
+  splash point to `game`; browser chrome (URL bar, tabs) points to
+  `browser`.
+- The first recon sources — gameplay videos and engine credits point to
+  `game`; store listings and HIG docs to `os`; pricing tiers and API docs
+  to `browser`.
+
+The platform with the strongest signal wins. If two are tied, or the
+strongest signal is weak, recon writes `platform_confidence: low` and
+asks you to confirm in one line.
 
 ## Install
 
@@ -92,17 +135,17 @@ The tools need Python 3.8 or newer. Nothing to pip install.
 
 | command | what it does |
 | --- | --- |
-| `/replica-recon` | Reverse-engineers any app: screens, flows, components, data model. From public pages, screenshots, store listings and your own account. |
-| `/replica-architect` | Plans the stack, database schema and API for your clone. |
-| `/replica-design` | Rebuilds the design system: colours, type, spacing, components. As tokens, with your own assets. |
-| `/replica-build` | Rebuilds the app screen by screen from the recon map. |
-| `/replica-backend` | Auth, database, payments and integrations. |
-| `/replica-test` | Clicks through every flow and tests it for bugs. |
+| `/replica-recon` | Reverse-engineers any software into a recon map (screens / scenes, flows, components, data model). Auto-detects the platform (`browser`, `os`, or `game`) from the URL, files, and screenshots, and writes it to `replica/recon.md`. |
+| `/replica-architect` | Plans the stack / engine, schema and API for your clone. Asks the user, never defaults to a specific stack. |
+| `/replica-design` | Rebuilds the design system: tokens, type, spacing, components — Tailwind for browser, platform-native theming for OS, an art-bible for games. With your own assets. |
+| `/replica-build` | Rebuilds the app screen by screen (browser / OS) or scene by scene (game) from the recon map. |
+| `/replica-backend` | Auth, persistence, payments (Stripe for browser, StoreKit / Play Billing for OS, IAP for games), email / push, integrations. |
+| `/replica-test` | Clicks / plays through every flow and tests it for bugs. Playwright for browser, XCUITest / Espresso / Detox for OS, engine tests + manual play for games. |
 | `/replica-diff` | Compares your clone against the original. A parity score and what is missing. |
-| `/replica-entrepreneur` | Reads what the app's users hate in real reviews and turns it into fixes and a positioning angle. |
-| `/replica-brand` | Names and rebrands your version so it is yours. |
-| `/replica-launch` | Landing page, pricing and App Store listing. |
-| `/replica-deploy` | Ships it live on your own domain. |
+| `/replica-entrepreneur` | Reads what the users hate in real reviews (the right sources per platform) and turns it into fixes and a positioning angle. |
+| `/replica-brand` | Names and rebrands your version so it is yours. Sweeps the codebase until nothing of the original is left. |
+| `/replica-launch` | Landing page (browser), store listing (OS), Steam / Epic / itch page (games), pricing, launch plan. |
+| `/replica-deploy` | Ships it live: hosting + DNS for browser, App Store / Play Store for OS, Steam / Epic / itch for games. |
 
 ## How to use it
 

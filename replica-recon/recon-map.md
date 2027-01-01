@@ -1,5 +1,7 @@
-# Recon map: {{app}} ({{platform}})
+# Recon map: {{app}}
 
+platform: {{browser | os | game}}       # auto-detected by /replica-recon, read by every other skill
+platform_confidence: {{high | medium | low}}   # low means recon asked the user to confirm
 Scope: {{the slice being cloned}}
 For: {{who the clone is for}}
 Date: {{YYYY-MM-DD}}
@@ -16,9 +18,17 @@ Date: {{YYYY-MM-DD}}
 
 ## Screens
 
+For `browser` / `os`:
+
 | ID | screen | route / how to reach | purpose | key components | states seen |
 | --- | --- | --- | --- | --- | --- |
 | S01 | | | | | empty, filled, error |
+
+For `game`:
+
+| ID | scene / level / menu | how to reach it | purpose | key UI + gameplay | states seen |
+| --- | --- | --- | --- | --- | --- |
+| S01 | | | | | idle, active, paused, lost, won |
 
 ## Flows
 
@@ -37,11 +47,21 @@ F01 {{goal}}
 
 ## Inferred data model
 
+For `browser` (typical SaaS):
+
 ```
 {{Entity}}  {{fields}}
             evidence: {{screen IDs, help articles}}
             confidence: high | medium | guess
 ```
+
+For `os` (local-first or with sync): same shape, plus a note per entity
+on whether it lives on-device, on the server, or both, and the
+sync direction.
+
+For `game`: list `Player`, `Enemy`, `Weapon`, `Item`, `Level`, `SaveSlot`
+with their fields and which systems read / write them. `SaveSlot` is the
+closest thing to a database model — describe its schema and version.
 
 Relationships: {{User 1-n EventType, EventType 1-n Booking, ...}}
 

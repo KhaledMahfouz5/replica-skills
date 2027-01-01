@@ -1,13 +1,14 @@
 ---
 name: replica-brand
 description: >-
-  Names and rebrands an app clone so it is the user's own: name candidates
-  with the trademark, domain, store and handle checks to run, a new palette
-  checked for contrast, a logo brief, a voice guide, and a sweep tool that
-  finds anything of the original left in the codebase. Use when the user says
-  "name my app", "rebrand the clone", "make it mine", "pick a name and
-  colours", "logo brief", "brand voice", "check for leftovers", or after
-  /replica-entrepreneur. Always runs   before /replica-launch.
+  Names and rebrands a clone — browser app, native / OS app, or game — so it
+  is the user's own: name candidates with the trademark, domain, store and
+  handle checks to run, a new palette checked for contrast, a logo brief,
+  a voice guide, and a sweep tool that finds anything of the original left in
+  the codebase. Use when the user says "name my app", "rebrand the clone",
+  "make it mine", "pick a name and colours", "logo brief", "brand voice",
+  "check for leftovers", or after /replica-entrepreneur. Always runs before
+  /replica-launch.
 license: MIT
 compatibility: opencode, pi
 metadata:
@@ -18,7 +19,11 @@ metadata:
 # replica-brand
 
 Nothing launches under the original's identity. This skill is the line
-between "a clone" and "your app".
+between "a clone" and "your app". The platform does not change much here —
+the tools work on any codebase, the name and palette decisions apply to
+browser apps, OS apps, and games alike — but the deliverables and the
+sweep surface differ per platform. Read `platform:` from
+`replica/recon.md` so the right checks and assets are produced.
 
 Tool in this folder:
 
@@ -87,6 +92,18 @@ model):
 - **must not resemble the original's mark**: no shared shape, colour pair or
   letterform trick. Put the original's logo next to the drafts and check.
 
+Platform-specific deliverables:
+
+- **browser**: SVG, app icon 1024x1024 (for any PWA / installable),
+  favicon set, social image 1200x630.
+- **os**: iOS app icon 1024x1024 with no transparency, no rounded corners
+  (the system rounds it), no alpha channel; Android adaptive icon
+  (foreground + background layers), mono icon, Play Store feature graphic
+  1024x500.
+- **game**: wordmark / symbol; capsule images for Steam (small 246x144,
+  main 616x353, header 460x215); itch.io cover 630x315; App Store / Play
+  Store feature graphic if also on mobile.
+
 ## Step 5: voice
 
 Three words for how it sounds, with what each does not mean ("direct, not
@@ -106,7 +123,18 @@ It searches file contents and file names for the original's name (also inside
 identifiers like `CalendlyEmbed`), domains and colours, skipping
 `node_modules`, build output and the `replica/` planning folder. Exit 1 means
 something is left. Fix until it says clean. Also check by eye: the favicon,
-the page titles, the email templates, the OG image, the app icon.
+the page titles, the email templates, the OG image, the app icon, the
+launch-screen / loading-screen artwork.
+
+Platform-specific extras the sweep catches:
+
+- **os**: the bundle id / application id, the package name, the
+  `Info.plist` display name, the launcher activity label, the splash
+  screen, in-app string defaults (`Localizable.strings`, `strings.xml`).
+- **game**: the engine project name (`ProductName` in Unity, the
+  `.uproject` filename in Unreal), the executable name, the save file
+  prefix, the splash screen, the credits / EULA text, the in-game menu
+  UI strings.
 
 ## Output
 
