@@ -6,10 +6,13 @@ description: >-
   browser apps picks a web stack with a database, schema and API. For OS
   apps picks a language, UI framework, persistence and platform APIs. For
   games picks a game engine, scripting language, scene / system layout and
-  asset pipeline. Asks the user for their stack before assuming anything.
-  Use when the user says "plan the clone", "what stack should I use", "design
-  the database", "write the schema", "plan the API", "architecture for my
-  version of X", "pick an engine", "pick a UI framework", or after
+  asset pipeline. UNIX philosophy is its core design contract: small parts
+  with clean interfaces, composition, separation of policy from mechanism,
+  knowledge in data, and loud failure. Asks the user for their stack before
+  assuming anything. Use when the user says "plan the clone", "what stack
+  should I use", "design the database", "write the schema", "plan the API",
+  "architecture for my version of X", "pick an engine", "pick a UI
+  framework", "apply UNIX principles", "make it modular", or after
   /replica-recon finishes.
 license: MIT
 compatibility: opencode, pi
@@ -25,6 +28,37 @@ Reads `replica/recon.md` and `replica/features.csv`. Writes
 
 If there is no recon map, stop and run `/replica-recon` first. Planning a
 clone from memory of what an app does is how you miss half of it.
+
+## The core idea: UNIX principles
+
+This skill treats UNIX philosophy as the design contract for the clone, not
+as a final checklist. The goal is software that **does one thing well per
+part**, **composes cleanly**, and is **simple enough to understand and
+change**. It applies to browser apps, OS apps and games alike, in any
+language.
+
+Seven of Eric Raymond's 17 principles carry most of the architectural weight:
+
+| principle | the question it answers | where it lands |
+| --- | --- | --- |
+| **Modularity** | Can each part's job fit in one sentence without "and"? | Stack, API, systems, build order |
+| **Composition** | Can parts connect through clean inputs and outputs? | API / system table |
+| **Separation** | Where does policy end and mechanism begin? | API, jobs, rules |
+| **Simplicity / Parsimony** | What is the smallest thing that does the job? | Stack choices, deferred features |
+| **Representation** | Does knowledge live in data and constraints, not branches? | Schema, resources, config |
+| **Transparency / Repair** | Is state visible, and do failures announce themselves? | Failure contracts, constraints, jobs |
+| **Least Surprise** | Is the common case obvious to the next caller? | Names, routes, permissions |
+
+Ask these as design constraints while you work. Name only the principles that
+actually apply to a given decision; do not lecture through all 17.
+
+- Deep reference: `references/unix-principles.md` (all 17 principles, adapted
+  to clone architecture, with platform notes).
+- Smells and fixes: `references/unix-anti-patterns.md` (God service, policy
+  in mechanism, hardcoded sink, silent failure, premature abstraction).
+
+Not dogma. If the original's domain or the chosen platform gives a good reason
+to break a principle, write the trade-off into `architecture.md` and move on.
 
 ## Platform check
 
@@ -146,6 +180,12 @@ Across all platforms: write each choice with one line of why. The clone
 does not need the original's architecture, it needs the original's
 features.
 
+**Simplicity / Parsimony check.** For every row in the defaults table, ask
+what breaks if it is removed. Nothing breaks, cut it. Prefer boring,
+well-documented components that do one job and compose over a platform that
+owns the whole lifecycle. Defer speculative layers until the vertical slice
+proves they are needed.
+
 ## Step 2: the schema
 
 Turn the inferred data model into the right shape for the platform.
@@ -226,6 +266,12 @@ Turn the model into the engine's persistence + runtime layout:
 Then the hard constraints the recon found. Two players in the same slot
 is a server-side authority problem, not a UI problem.
 
+**Representation check.** Fold knowledge into data: statuses as constrained
+values, mappings as tables or config, rules that can be expressed as schema
+constraints or declared resources instead of branching code. Name one
+authoritative source of truth per fact and say which layer owns it. An
+invariant enforced only by a button is not an invariant.
+
 ## Step 3: the API
 
 One row per flow from the recon map. The shape of an "API" depends on
@@ -269,6 +315,18 @@ Examples: `PlayerController`, `CombatSystem`, `InventorySystem`,
 services (Steamworks APIs, Game Center, PlayFab Multiplayer). For each,
 note the trigger (input, event, timer) and the state it changes.
 
+**Composition and contract check.** For every row above:
+
+- State the one thing it does in a single sentence with no "and".
+- Name its input, output, caller and failure contract (error, remaining
+  state, retry safety). A route or system that writes straight to a fixed
+  sink cannot be composed; return the value and let the caller decide.
+- Keep policy (who may do this, which rule wins, what to notify) in the
+  caller or a rule layer; keep mechanism (persist, fetch, charge, send)
+  ignorant of business rules.
+- Prefer least surprise in names, paths, status codes and permission
+  prompts. Ordinary success should be quiet.
+
 ## Step 4: the parts that bite
 
 Write a line on each that applies for the chosen platform.
@@ -296,6 +354,11 @@ controller / keyboard parity, save migration on engine upgrade, modding
 boundaries, store certification (age ratings, content descriptors,
 trademark).
 
+Across all platforms, add a **Repair** line for each one that applies: what
+error is surfaced, what partial state can remain, and whether a retry is
+safe. Fail loudly at boundaries instead of producing a plausible wrong
+answer.
+
 ## Step 5: build order
 
 The shape of a "vertical slice" depends on `platform:`.
@@ -321,12 +384,19 @@ APIs.
 
 Each milestone lists its scenes / levels (S-IDs), systems, and assets.
 
+**Optimization check.** The vertical slice comes before polish. Order
+milestones so each one proves a boundary with the smallest amount of code,
+and introduce a shared abstraction only when a second real consumer needs
+it. Generate repetitive artefacts (migrations, fixtures, boilerplate) when
+you can instead of hand-maintaining parallel lists.
+
 ## Output
 
-`replica/architecture.md`, the schema in the right format for the
-platform (`replica/schema.sql` for `browser`; Swift / Kotlin /
-SQLDelight sources for `os`; engine-native scripts / resources for
-`game`), and a summary: stack in one line, table / entity count, route
-/ API count, the three riskiest parts, and the next step
-(`/replica-design` for `browser` or `os`; `/replica-design` for the art
-style or `/replica-build` directly for `game`).
+`replica/architecture.md`, including the **UNIX design check** block from
+the template, the schema in the right format for the platform
+(`replica/schema.sql` for `browser`; Swift / Kotlin / SQLDelight sources
+for `os`; engine-native scripts / resources for `game`), and a summary:
+stack in one line, table / entity count, route / API count, the three
+riskiest parts, any UNIX principle deliberately broken and why, and the
+next step (`/replica-design` for `browser` or `os`; `/replica-design` for
+the art style or `/replica-build` directly for `game`).

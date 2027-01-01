@@ -28,6 +28,20 @@ Tables: {{n}}. Access rules: {{RLS | data-layer checks}}.
 Webhooks in: {{...}}  Webhooks out: {{...}}
 Jobs: {{name, schedule, what it does}}
 
+## UNIX design check
+
+Purpose (one sentence, no "and"): {{what this clone does}}
+
+| component | one thing it does | input | output | failure contract |
+| --- | --- | --- | --- | --- |
+
+Policy vs mechanism: {{where decisions live / where dumb execution lives}}
+Authoritative data: {{one owner per fact; constraints that cannot be bypassed}}
+Deliberately left out: {{what simplicity / parsimony deferred}}
+Trade-offs: {{any UNIX principle broken, and why}}
+Principles and anti-patterns live in the `replica-architect/references/`
+folder of the skill (`unix-principles.md`, `unix-anti-patterns.md`).
+
 ## The parts that bite
 
 - time zones:

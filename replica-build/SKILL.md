@@ -39,6 +39,11 @@ scenes, systems and assets in a game engine.
   Matching what a button does is parity. Matching its sentence is copying.
 - **Tokens only.** No raw hex or pixel values in components. If a value is
   missing, add it to the tokens.
+- **Honor the UNIX design check.** Keep the component boundaries, contracts
+  and policy/mechanism split in `replica/architecture.md`: one thing per
+  part, clean inputs and outputs, knowledge in data, loud failure, no
+  speculative abstractions. If a boundary is wrong while building, fix the
+  architecture first.
 
 ## Step 1: the shell
 

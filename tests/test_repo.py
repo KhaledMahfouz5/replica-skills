@@ -34,6 +34,16 @@ class Repo(unittest.TestCase):
             self.assertGreater(len(fm), 200, "%s description is too thin" % s)
             self.assertGreater(len(text.splitlines()), 60, s)
 
+    def test_architect_makes_unix_principles_core(self):
+        skill = os.path.join(ROOT, "replica-architect")
+        with open(os.path.join(skill, "SKILL.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("UNIX philosophy", text)
+        self.assertIn("UNIX design check", text)
+        for name in ("unix-principles.md", "unix-anti-patterns.md"):
+            self.assertIn("references/" + name, text)
+            self.assertTrue(os.path.isfile(os.path.join(skill, "references", name)))
+
     def test_plugin_manifest_points_at_the_root_skills(self):
         with open(os.path.join(ROOT, ".claude-plugin", "plugin.json")) as fh:
             plugin = json.load(fh)

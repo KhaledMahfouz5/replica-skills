@@ -136,7 +136,7 @@ The tools need Python 3.8 or newer. Nothing to pip install.
 | command | what it does |
 | --- | --- |
 | `/replica-recon` | Reverse-engineers any software into a recon map (screens / scenes, flows, components, data model). Auto-detects the platform (`browser`, `os`, or `game`) from the URL, files, and screenshots, and writes it to `replica/recon.md`. |
-| `/replica-architect` | Plans the stack / engine, schema and API for your clone. Asks the user, never defaults to a specific stack. |
+| `/replica-architect` | Plans the stack / engine, schema and API for your clone, using UNIX philosophy (modularity, composition, separation, simplicity, data over logic, loud failure) as its design contract. Asks the user, never defaults to a specific stack. |
 | `/replica-design` | Rebuilds the design system: tokens, type, spacing, components — Tailwind for browser, platform-native theming for OS, an art-bible for games. With your own assets. |
 | `/replica-build` | Rebuilds the app screen by screen (browser / OS) or scene by scene (game) from the recon map. |
 | `/replica-backend` | Auth, persistence, payments (Stripe for browser, StoreKit / Play Billing for OS, IAP for games), email / push, integrations. |
@@ -168,8 +168,10 @@ people book a time with you.
    marketplace is marked out of scope: that is their network, not a feature.
 2. **`/replica-architect`** asks you about your stack (language, framework,
    database, auth, payments, email, jobs, storage, hosting, styling), writes
-   the schema (with a constraint so two guests can never book the same slot)
-   and orders the build: the booking flow end to end first.
+   the schema (with a constraint so two guests can never book the same slot),
+   checks the design against UNIX principles (one job per part, clean
+   interfaces, policy out of mechanism, knowledge in data) and orders the
+   build: the booking flow end to end first.
 3. **`/replica-design`** measures the screenshots into tokens: colour roles,
    type scale, 8px spacing, the date picker and slot button specs. Open
    icons, an open font, your own words.
@@ -272,7 +274,7 @@ there is money on the line. This is not legal advice.
 
 ```
 replica-recon/         SKILL.md, recon-map.md, features.csv (the matrix template)
-replica-architect/     SKILL.md, architecture.md
+replica-architect/     SKILL.md, architecture.md, references/unix-principles.md, references/unix-anti-patterns.md
 replica-design/        SKILL.md, tokens.json, contrast.py
 replica-build/         SKILL.md
 replica-backend/       SKILL.md
