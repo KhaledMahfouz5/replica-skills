@@ -9,7 +9,7 @@ description: >-
   have", "I want to build my own version of X", "copy this app", or pastes an
   app's URL or App Store link and wants to rebuild it.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

@@ -9,7 +9,7 @@ description: >-
   missing", "parity check", "diff the screens", "is it ready", or after
   /replica-test.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

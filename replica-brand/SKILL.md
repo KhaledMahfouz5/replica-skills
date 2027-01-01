@@ -9,7 +9,7 @@ description: >-
   colours", "logo brief", "brand voice", "check for leftovers", or after
   /replica-entrepreneur. Always runs   before /replica-launch.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

@@ -8,7 +8,7 @@ description: >-
   payments", "connect Stripe", "add Google Calendar", "send emails",
   "backend for my clone", or when   /replica-build is running on fake data.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

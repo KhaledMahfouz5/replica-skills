@@ -9,7 +9,7 @@ description: >-
   listing", "store screenshots", "launch plan", "Product Hunt", or after
   /replica-brand.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

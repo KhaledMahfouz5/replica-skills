@@ -10,7 +10,7 @@ description: >-
   "how do I make mine better", "find the gap", "what features are missing",
   "how do I position this", "  make it sellable", or after /replica-diff.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

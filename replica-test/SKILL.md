@@ -9,7 +9,7 @@ description: >-
   everything", "write e2e tests", "does it work", or after /replica-build or
   /replica-backend.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

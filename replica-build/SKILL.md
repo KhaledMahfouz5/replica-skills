@@ -8,7 +8,7 @@ description: >-
   clone", "build screen S07", "start building", "rebuild this screen",
   "implement the booking page", or after /replica-design.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

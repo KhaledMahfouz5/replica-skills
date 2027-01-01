@@ -1,0 +1,30 @@
+{
+  "name": "replica-skill",
+  "description": "Eleven skills that clone any app: recon, architecture, design, build, backend, test, parity diff, a review-reading Entrepreneur skill, brand, launch and deploy. Free, MIT.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "skills",
+    "app-clone",
+    "reverse-engineering",
+    "saas",
+    "indie-hacker",
+    "product"
+  ],
+  "pi": {
+    "skills": [
+      "./replica-recon",
+      "./replica-architect",
+      "./replica-design",
+      "./replica-build",
+      "./replica-backend",
+      "./replica-test",
+      "./replica-diff",
+      "./replica-entrepreneur",
+      "./replica-brand",
+      "./replica-launch",
+      "./replica-deploy"
+    ]
+  }
+}

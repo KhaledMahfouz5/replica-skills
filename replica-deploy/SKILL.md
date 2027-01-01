@@ -9,7 +9,7 @@ description: >-
   "ship it", "put it live", "connect my domain", "go to production",
   "publish the app", or after /replica-launch.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"

@@ -9,7 +9,7 @@ description: >-
   "write the schema", "plan the API", "architecture for my version of X", or
   after /replica-recon finishes.
 license: MIT
-compatibility: opencode
+compatibility: opencode, pi
 metadata:
   opencode/slash: "true"
   opencode/autoinvoke: "false"
