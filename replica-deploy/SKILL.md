@@ -69,9 +69,12 @@ Any failure stops the deploy. Say which and why.
 
 ## Step 3: host and domain
 
-Default: Vercel for Next.js (Netlify, Cloudflare Pages, Fly or Render
-otherwise). Connect the repo so `main` deploys and pull requests get preview
-URLs.
+Ask the user where they want to host. Read the choice from
+`replica/architecture.md` (set in `/replica-architect`). If the user has no
+preference, suggest Vercel for Next.js, Netlify / Cloudflare Pages for static
+or edge, Fly or Render for long-running services, and a VPS (Hetzner, DigitalOcean)
+for self-managed — and let them choose. Connect the repo so `main` deploys
+and pull requests get preview URLs.
 
 The domain, after the user buys it at any registrar:
 

@@ -123,7 +123,8 @@ people book a time with you.
    reschedules...), the components, an inferred data model (users, event
    types, availability, bookings) and `features.csv`. The partner
    marketplace is marked out of scope: that is their network, not a feature.
-2. **`/replica-architect`** picks Next.js, Postgres, Stripe and Resend, writes
+2. **`/replica-architect`** asks you about your stack (language, framework,
+   database, auth, payments, email, jobs, storage, hosting, styling), writes
    the schema (with a constraint so two guests can never book the same slot)
    and orders the build: the booking flow end to end first.
 3. **`/replica-design`** measures the screenshots into tokens: colour roles,

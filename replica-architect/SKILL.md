@@ -25,10 +25,33 @@ clone from memory of what an app does is how you miss half of it.
 
 ## Step 1: the stack
 
-Use what the user already knows if they have a stack. Otherwise the default,
-because every part is managed, documented and cheap at zero users:
+Ask the user before choosing anything. The user may already know their stack,
+or they may want a recommendation. Use your environment's question tool
+(`AskUserQuestion` in Claude Code, the prompt tool in opencode and pi) to ask
+in one round:
 
-| layer | default | swap for |
+1. **Language / framework** — TypeScript, JavaScript, Python, Go, Rust, Ruby,
+   PHP, Elixir, or anything else. For each, name a framework that fits a
+   small SaaS clone (Next.js, SvelteKit, Remix, Django, FastAPI, Rails,
+   Laravel, Phoenix, Axum, etc.).
+2. **Database** — Postgres, MySQL, SQLite, MongoDB, or another.
+3. **Auth** — managed (Supabase Auth, Clerk, Auth.js, WorkOS), self-hosted
+   (NextAuth, Keycloak), or hand-rolled.
+4. **Payments** — Stripe, Lemon Squeezy, Paddle, or none yet.
+5. **Email** — Resend, Postmark, SES, or none yet.
+6. **Jobs / queues** — a managed scheduler (Inngest, Trigger.dev, Vercel
+   Cron), a worker (BullMQ, Sidekiq, Celery), or none yet.
+7. **Files / storage** — Supabase Storage, Cloudflare R2, S3, or none yet.
+8. **Hosting** — Vercel, Netlify, Cloudflare Pages, Fly, Render, Railway,
+   a VPS, or self-hosted.
+9. **Styling** — Tailwind, CSS modules, a UI kit (shadcn/ui, Radix, MUI,
+   Chakra), or hand-written CSS.
+
+If the user says "you pick", "I don't know", or "whatever's easiest", fall
+back to the defaults below — managed, documented and cheap at zero users.
+Otherwise write down exactly what the user said and use those choices.
+
+| layer | default (only if user has no preference) | swap for |
 | --- | --- | --- |
 | web app | Next.js (App Router) + TypeScript | Remix, SvelteKit, Rails |
 | styling | Tailwind, tokens from replica-design | CSS modules |
