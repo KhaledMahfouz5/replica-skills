@@ -1,8 +1,8 @@
 # The Replica skill
 
 Eleven Claude skills that clone any app. Free, MIT, no signup, no API key,
-nothing to connect. Also works in opencode: same skills, exposed as slash
-commands.
+nothing to connect. Also works in opencode and in pi coding agent: same
+skills, exposed as slash commands.
 
 One reverse-engineers the app you want to clone. One rebuilds it. One tests it
 for bugs. And one is the Entrepreneur: it reads what the app's users hate and
@@ -22,7 +22,7 @@ fine print is at the bottom, and the skills enforce it.
 Paste this into Claude:
 
 ```
-https://github.com/Jakeschincariol/replica-skill
+https://github.com/KhaledMahfouz5/replica-skills
 
 install skill
 ```
@@ -30,7 +30,7 @@ install skill
 Or as a plugin, in Claude Code:
 
 ```
-/plugin marketplace add Jakeschincariol/replica-skill
+/plugin marketplace add KhaledMahfouz5/replica-skills
 /plugin install replica-skill@replica-skill
 ```
 
@@ -39,8 +39,8 @@ Claude Code namespaces plugin skills, so installed as a plugin they show up as
 plain `/replica-recon`:
 
 ```bash
-git clone https://github.com/Jakeschincariol/replica-skill.git
-cp -r replica-skill/replica-* ~/.claude/skills/
+git clone https://github.com/KhaledMahfouz5/replica-skills.git
+cp -r replica-skills/replica-* ~/.claude/skills/
 ```
 
 Project-local instead of global: copy the same folders into your repo's
@@ -56,16 +56,34 @@ opencode already reads `~/.claude/skills/` natively, so the install path
 above works there too. For first-class opencode install:
 
 ```bash
-git clone https://github.com/Jakeschincariol/replica-skill.git
-cp -r replica-skill/replica-* replica-skill/opencode.json ./
+git clone https://github.com/KhaledMahfouz5/replica-skills.git
+cp -r replica-skills/replica-* replica-skills/opencode.json ./
 ```
 
 Project-local, with `opencode.json` declaring `permission.skill: { replica-*: "allow" }`
 so the skills load immediately. Global install instead:
 
 ```bash
-cp -r replica-skill/replica-* ~/.config/opencode/skills/
-cp replica-skill/opencode.json ~/.config/opencode/opencode.json
+cp -r replica-skills/replica-* ~/.config/opencode/skills/
+cp replica-skills/opencode.json ~/.config/opencode/opencode.json
+```
+
+In pi coding agent, each skill is exposed as `/skill:replica-recon`,
+`/skill:replica-architect`, and so on. pi implements the Agent Skills
+specification, so the same `SKILL.md` files load natively with no extra
+metadata. Simple install (copy the skill folders into pi's standard location):
+
+```bash
+git clone https://github.com/KhaledMahfouz5/replica-skills.git
+cp -r replica-skills/replica-* ~/.agents/skills/
+```
+
+Project-local instead: copy the same folders into your repo's `.agents/skills/`.
+For first-class install, the repo carries a `package.json` that declares it as a
+pi package, so the skills load by name without copying anything:
+
+```bash
+pi install https://github.com/KhaledMahfouz5/replica-skills
 ```
 
 The tools need Python 3.8 or newer. Nothing to pip install.
@@ -222,6 +240,7 @@ replica-launch/        SKILL.md, listing.py, listing.example.json
 replica-deploy/        SKILL.md, preflight.md
 .claude-plugin/        plugin.json, marketplace.json (Claude Code plugin)
 opencode.json          opencode skill permission allow-list (replica-*)
+package.json           pi coding agent package manifest (skills listed by path)
 tests/                 the tests for every tool
 ```
 
@@ -236,7 +255,8 @@ Made by Jake Schincariol, [opusjake.ai](https://opusjake.ai). Siblings:
 [LinkedIn](https://github.com/Jakeschincariol/linkedin-agent-skill),
 [Instagram](https://github.com/Jakeschincariol/instagram-agent-skill).
 
-opencode support and `opencode.json` added by Khaled Mahfouz.
+opencode support and `opencode.json` added by Khaled Mahfouz. pi coding agent
+support and `package.json` added by Khaled Mahfouz.
 
 Contact: [LinkedIn](https://linkedin.com/in/khaled-mhfz-a82716331) ·
 [GitHub](https://github.com/KhaledMahfouz5) ·
